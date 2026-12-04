@@ -1,25 +1,21 @@
 import { useEffect, useState, useMemo } from "react"
 import { forms } from "../data/exportData"
-import { getFormData } from "../data/exportData"
+import { getFormHeader } from "../data/exportData"
 import PP_Data from "./PP_Data"
 
 export default function Main() {
-  const [selectedFormIdUnique, setSelectedFormIdUnique] = useState("NNSY0881")
+  const [selectedFormIdUnique, setSelectedFormIdUnique] = useState("")
   const [formData, setFormData] = useState(null)
 
   useEffect(() => {
-    setFormData(getFormData(selectedFormIdUnique))
+    setFormData(getFormHeader(selectedFormIdUnique))
   }, [selectedFormIdUnique])
 
   return (
     <>
       <header>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-          }}>
-          <span style={{ marginRight: "6px", fontWeight: "bold" }}>Form</span>
+        <div className='form-selector'>
+          <span className='form-selector__label'>Form</span>
           <select
             value={selectedFormIdUnique}
             onChange={(e) => setSelectedFormIdUnique(e.target.value)}>

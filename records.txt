@@ -33,4 +33,9 @@ WEDNESDAY RECAP
 
 THURSDAY
 1. Going to test to make sure it's really broken the way I think it is. I'll fix it and back it up to Git
-2. There were very minor typos because I have made so many new JSON files that I wasn't sourcing properties correctly, other than that it works fine, it appeared broken because the latest JSOn file was not variated
+2. There were very minor typos because I have made so many new JSON files that I wasn't sourcing properties correctly, other than that it works fine, it appeared broken because the latest JSOn file was not variated.
+3. Bringing back in VSC Agents for styling, now that I'm saving working version in Git!
+
+FRIDAY GOALS-
+1. Familiarize w new stlying code.
+2. Set up NAV and add the other tabs

@@ -1,130 +1,166 @@
-/*  DARK THEME TO ADD LATER - MOVE IT WHEN IM ADDING DARK THEME
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@import "./variable.css";
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-} */
+/* Base layout and typography */
+* {
+  box-sizing: border-box;
+}
 
-:root {
-  --text: #000000;
-  --bg: #d2d2d2;
+html {
+  min-width: var(--app-min-width);
+  min-height: var(--app-min-height);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-regular);
+}
 
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light; /*putting 'light dark' enables dark theme and automatically makes dropdown dark fro me bec my laptop is in dark mode */
-  color: var(--text);
-  background: var(--bg);
-
-  @media (max-width: 1024px) {
-    font-size: 12px;
-  }
+body {
+  min-width: var(--app-min-width);
+  min-height: var(--app-min-height);
+  margin: 0;
+  background: var(--color-background);
 }
 
 #root {
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  min-height: var(--app-min-height);
+  padding: var(--spacing-lg);
+}
+
+/* Form selector */
+.form-selector {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-/* CHAT GPT HEADER STYLING CLASSES */
-
-.form-summary {
-  box-sizing: border-box;
-  width: calc(100% - 20px);
-  min-height: 50px;
-  margin: 10px;
-  padding: 0 12px;
-
-  display: flex;
-  flex-direction: row;
   align-items: center;
-  flex-wrap: nowrap;
-  gap: 24px;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: 34px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-section-header-text);
+  background: var(--color-section-header);
+  border: var(--border-width) var(--border-style) var(--color-border);
+}
 
-  font-size: 12px;
-  background: white;
-  border: 1px solid darkgray;
-  /* Keep fields on one line; scroll within this bar if they do not fit. */
+.form-selector__label {
+  font-weight: var(--font-weight-bold);
+}
+
+.form-selector select {
+  min-width: 280px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: var(--border-width) var(--border-style) var(--color-border);
+  border-radius: var(--border-radius);
+  font: inherit;
+}
+
+.form-selector select:focus {
+  outline: var(--border-width) var(--border-style) var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* Selected form summary */
+.form-summary {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  gap: var(--spacing-xl);
   overflow-x: auto;
   overflow-y: hidden;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: var(--border-width) var(--border-style) var(--color-border);
   white-space: nowrap;
 }
 
 .form-summary__group {
   display: flex;
-  flex-direction: row;
   align-items: center;
   flex: 0 0 auto;
-  flex-wrap: nowrap;
-  gap: 24px;
+  gap: var(--spacing-xl);
 }
 
 .form-summary__group--right {
-  /* Push the right group to the far edge when there is room.
-     If there isn't room, it follows the left group and the bar scrolls. */
   margin-left: auto;
 }
 
 .form-summary__field {
   display: flex;
-  flex-direction: column;
   flex: 0 0 auto;
-  white-space: nowrap;
+  flex-direction: column;
 }
 
 .form-summary__label {
-  font-weight: bold;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+/* Process step cards */
+.process-step {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 200px;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  gap: var(--spacing-md);
+  background: var(--color-surface);
+  border: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.process-step__details {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--spacing-xs);
+}
+
+.process-step__details > div {
+  min-width: 0;
+  padding: var(--spacing-sm);
+  overflow-wrap: anywhere;
+  background: var(--color-surface-secondary);
+  border: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.process-step__timings {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--spacing-xs);
+}
+
+.process-step__metric {
+  min-width: 0;
+  padding: var(--spacing-sm);
+  background: var(--color-surface);
+  border: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.process-step__metric-label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.process-step__metric:nth-child(3n + 1) {
+  border-left: 2px var(--border-style) var(--color-primary);
+}
+
+/* Form alignment panel */
+.process-step__alignment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* width: 100px; */
+  /* min-height: 60px; */
+  padding: var(--spacing-lg);
+  color: var(--color-text-primary);
+  background: var(--color-alignment-background);
+  border: var(--border-width) var(--border-style) var(--color-alignment-border);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
 }
