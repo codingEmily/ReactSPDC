@@ -1,7 +1,10 @@
-import correctedData from "./NNSY_PaintProcessForms.json" with { type: "json" }
+import hydroblastData from "./Hydroblast.json" with { type: "json" }
 
-export const forms = correctedData.Forms
-export const allProcessSteps = correctedData.Forms.ProcessSteps
+// export const forms = correctedData.Forms
+// export const allProcessSteps = correctedData.Forms.ProcessSteps
+
+export const forms = hydroblastData.Forms
+export const allProcessSteps = hydroblastData.Forms.ProcessSteps
 
 export function getFormData(uniqueFormID) {
   const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
@@ -28,4 +31,4 @@ export function getProcessSteps(uniqueFormID) {
 
   return form.ProcessSteps
 }
-// console.log(getProcessSteps("NNSY0881"))
+console.log(getProcessSteps("NNSY0881"))

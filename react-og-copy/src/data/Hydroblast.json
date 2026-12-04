@@ -1,0 +1,585 @@
+{
+  "Meta": {
+    "Description": "SPDC sample data one process for one unique shipyard five forms",
+    "Shipyard": "NNSY",
+    "ShipyardName": "Newport News Shipbuilding",
+    "ProcessKey": "HYDROBLAST_LT200_NO_CCR",
+    "Generated": "2026-12-03",
+    "FormCount": 5,
+    "Notes": [
+      "All property names are PascalCase with no underscores or spaces.",
+      "Sibling objects at every level share the same property set.",
+      "Values are unique across forms where operational data differs.",
+      "Empty strings replaced with n/a."
+    ]
+  },
+  "Shipyard": {
+    "Code": "NNSY",
+    "Name": "Newport News Shipbuilding",
+    "Region": "Mid-Atlantic"
+  },
+  "Process": {
+    "ProcessId": "PROC-HB-4419",
+    "ProcessName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+    "PoiId": "POI-4419",
+    "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+    "SimTo": "POI-4102",
+    "Description": "Hydroblast surface to bare metal for components under 200 lb with no CCR/CPC/MCR requirements."
+  },
+  "Forms": [
+    {
+      "FormIdUnique": "F-71-0881-NNSY",
+      "FormId": "F-71-0881",
+      "PoiId": "POI-4419",
+      "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+      "Shipyard": "NNSY",
+      "AllocationMethod": "WC/AF",
+      "Status": "Open",
+      "FormStatus": "In Process",
+      "PdIndex": "PD-4419-01",
+      "ProcessSteps": [
+        {
+          "ProcessStepId": "PS-117",
+          "ProcessStepDescription": "Hydroblast surface to bare metal, <200 lb component",
+          "NextStepId": "PS-118",
+          "AlternateStepId": "n/a",
+          "Connector": "Continue",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "15",
+          "MedianProcessTime": "25",
+          "MaxProcessTime": "40",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "5",
+          "MaxHoldTime": "15",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "10",
+          "MaxWaitTime": "30",
+          "EquipLoc1": "HB-Bay-3 / Hydroblast Unit 12",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-118",
+          "ProcessStepDescription": "Inspect blasted surface / QA hold point",
+          "NextStepId": "PS-119",
+          "AlternateStepId": "PS-120",
+          "Connector": "Pass to Next / Fail to Rework",
+          "ShapeType": "Decision",
+          "Path": "Main",
+          "MinProcessTime": "5",
+          "MedianProcessTime": "10",
+          "MaxProcessTime": "20",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "5",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "15",
+          "MaxWaitTime": "45",
+          "EquipLoc1": "QA-Station-2",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-119",
+          "ProcessStepDescription": "Mask / protect adjacent surfaces",
+          "NextStepId": "END",
+          "AlternateStepId": "n/a",
+          "Connector": "Complete",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "10",
+          "MedianProcessTime": "18",
+          "MaxProcessTime": "30",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "0",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "5",
+          "MaxWaitTime": "15",
+          "EquipLoc1": "Mask-Area-A",
+          "EquipLoc2": "n/a"
+        }
+      ],
+      "FormData": [
+        {
+          "FormDataId": "FD-0881-001",
+          "Start": "2026-11-12 07:15",
+          "End": "2026-11-12 09:40",
+          "DurationHr": "2.42",
+          "Resources": "HB Crew 3, QA Tech 1",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-HB-NNSY",
+          "Ws1": "WS-HB-12",
+          "Ws2": "n/a",
+          "Ws3": "n/a",
+          "DelayCode1": "n/a",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        }
+      ],
+      "FormConfig": {
+        "AllocationMethod": "WC/AF",
+        "Status": "Open",
+        "FormStatus": "In Process"
+      },
+      "FormLog": [
+        {
+          "Timestamp": "2026-11-10 14:22",
+          "Action": "Form created",
+          "User": "ie.smith",
+          "Note": "Initial SPDC form for Hydroblast POI-4419"
+        },
+        {
+          "Timestamp": "2026-11-12 09:45",
+          "Action": "Process times updated",
+          "User": "ie.jones",
+          "Note": "Median process time adjusted after pilot run"
+        }
+      ]
+    },
+    {
+      "FormIdUnique": "F-71-0882-NNSY",
+      "FormId": "F-71-0882",
+      "PoiId": "POI-4419",
+      "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+      "Shipyard": "NNSY",
+      "AllocationMethod": "WC",
+      "Status": "Open",
+      "FormStatus": "Not Started",
+      "PdIndex": "PD-4419-02",
+      "ProcessSteps": [
+        {
+          "ProcessStepId": "PS-117",
+          "ProcessStepDescription": "Hydroblast surface to bare metal, <200 lb component",
+          "NextStepId": "PS-118",
+          "AlternateStepId": "n/a",
+          "Connector": "Continue",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "12",
+          "MedianProcessTime": "22",
+          "MaxProcessTime": "35",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "5",
+          "MaxHoldTime": "10",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "8",
+          "MaxWaitTime": "25",
+          "EquipLoc1": "HB-Bay-1 / Hydroblast Unit 07",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-118",
+          "ProcessStepDescription": "Inspect blasted surface / QA hold point",
+          "NextStepId": "PS-119",
+          "AlternateStepId": "PS-120",
+          "Connector": "Pass to Next / Fail to Rework",
+          "ShapeType": "Decision",
+          "Path": "Main",
+          "MinProcessTime": "5",
+          "MedianProcessTime": "8",
+          "MaxProcessTime": "15",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "5",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "10",
+          "MaxWaitTime": "30",
+          "EquipLoc1": "QA-Station-1",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-119",
+          "ProcessStepDescription": "Mask / protect adjacent surfaces",
+          "NextStepId": "END",
+          "AlternateStepId": "n/a",
+          "Connector": "Complete",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "8",
+          "MedianProcessTime": "15",
+          "MaxProcessTime": "25",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "0",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "5",
+          "MaxWaitTime": "12",
+          "EquipLoc1": "Mask-Area-B",
+          "EquipLoc2": "n/a"
+        }
+      ],
+      "FormData": [
+        {
+          "FormDataId": "FD-0882-000",
+          "Start": "n/a",
+          "End": "n/a",
+          "DurationHr": "n/a",
+          "Resources": "n/a",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-HB-NNSY",
+          "Ws1": "n/a",
+          "Ws2": "n/a",
+          "Ws3": "n/a",
+          "DelayCode1": "n/a",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        }
+      ],
+      "FormConfig": {
+        "AllocationMethod": "WC",
+        "Status": "Open",
+        "FormStatus": "Not Started"
+      },
+      "FormLog": [
+        {
+          "Timestamp": "2026-11-18 10:05",
+          "Action": "Form created",
+          "User": "ie.smith",
+          "Note": "Alternate WC-only allocation path"
+        }
+      ]
+    },
+    {
+      "FormIdUnique": "F-71-0883-NNSY",
+      "FormId": "F-71-0883",
+      "PoiId": "POI-4419",
+      "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+      "Shipyard": "NNSY",
+      "AllocationMethod": "WC/AG",
+      "Status": "Hold",
+      "FormStatus": "Waiting IE",
+      "PdIndex": "PD-4419-03",
+      "ProcessSteps": [
+        {
+          "ProcessStepId": "PS-117",
+          "ProcessStepDescription": "Hydroblast surface to bare metal, <200 lb component",
+          "NextStepId": "PS-118",
+          "AlternateStepId": "n/a",
+          "Connector": "Continue",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "18",
+          "MedianProcessTime": "28",
+          "MaxProcessTime": "45",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "8",
+          "MaxHoldTime": "20",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "12",
+          "MaxWaitTime": "40",
+          "EquipLoc1": "HB-Bay-4 / Hydroblast Unit 15",
+          "EquipLoc2": "Support Fixture SF-09"
+        },
+        {
+          "ProcessStepId": "PS-118",
+          "ProcessStepDescription": "Inspect blasted surface / QA hold point",
+          "NextStepId": "PS-119",
+          "AlternateStepId": "PS-120",
+          "Connector": "Pass to Next / Fail to Rework",
+          "ShapeType": "Decision",
+          "Path": "Main",
+          "MinProcessTime": "6",
+          "MedianProcessTime": "12",
+          "MaxProcessTime": "22",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "8",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "20",
+          "MaxWaitTime": "60",
+          "EquipLoc1": "QA-Station-3",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-119",
+          "ProcessStepDescription": "Mask / protect adjacent surfaces",
+          "NextStepId": "END",
+          "AlternateStepId": "n/a",
+          "Connector": "Complete",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "12",
+          "MedianProcessTime": "20",
+          "MaxProcessTime": "35",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "0",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "8",
+          "MaxWaitTime": "20",
+          "EquipLoc1": "Mask-Area-A",
+          "EquipLoc2": "n/a"
+        }
+      ],
+      "FormData": [
+        {
+          "FormDataId": "FD-0883-001",
+          "Start": "2026-11-20 13:00",
+          "End": "n/a",
+          "DurationHr": "n/a",
+          "Resources": "HB Crew 2",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-HB-NNSY",
+          "Ws1": "WS-HB-15",
+          "Ws2": "n/a",
+          "Ws3": "n/a",
+          "DelayCode1": "IE-REVIEW",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        }
+      ],
+      "FormConfig": {
+        "AllocationMethod": "WC/AG",
+        "Status": "Hold",
+        "FormStatus": "Waiting IE"
+      },
+      "FormLog": [
+        {
+          "Timestamp": "2026-11-19 16:40",
+          "Action": "Form created",
+          "User": "ie.park",
+          "Note": "WC/AG path pending IE review of asset group mapping"
+        },
+        {
+          "Timestamp": "2026-11-20 14:10",
+          "Action": "Status set to Hold",
+          "User": "ie.park",
+          "Note": "Waiting industrial engineering sign-off"
+        }
+      ]
+    },
+    {
+      "FormIdUnique": "F-71-0884-NNSY",
+      "FormId": "F-71-0884",
+      "PoiId": "POI-4419",
+      "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+      "Shipyard": "NNSY",
+      "AllocationMethod": "AF",
+      "Status": "Closed",
+      "FormStatus": "Complete",
+      "PdIndex": "PD-4419-04",
+      "ProcessSteps": [
+        {
+          "ProcessStepId": "PS-117",
+          "ProcessStepDescription": "Hydroblast surface to bare metal, <200 lb component",
+          "NextStepId": "PS-118",
+          "AlternateStepId": "n/a",
+          "Connector": "Continue",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "14",
+          "MedianProcessTime": "24",
+          "MaxProcessTime": "38",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "4",
+          "MaxHoldTime": "12",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "9",
+          "MaxWaitTime": "28",
+          "EquipLoc1": "HB-Bay-2 / Hydroblast Unit 09",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-118",
+          "ProcessStepDescription": "Inspect blasted surface / QA hold point",
+          "NextStepId": "PS-119",
+          "AlternateStepId": "PS-120",
+          "Connector": "Pass to Next / Fail to Rework",
+          "ShapeType": "Decision",
+          "Path": "Main",
+          "MinProcessTime": "5",
+          "MedianProcessTime": "9",
+          "MaxProcessTime": "18",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "5",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "12",
+          "MaxWaitTime": "35",
+          "EquipLoc1": "QA-Station-2",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-119",
+          "ProcessStepDescription": "Mask / protect adjacent surfaces",
+          "NextStepId": "END",
+          "AlternateStepId": "n/a",
+          "Connector": "Complete",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "9",
+          "MedianProcessTime": "16",
+          "MaxProcessTime": "28",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "0",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "5",
+          "MaxWaitTime": "14",
+          "EquipLoc1": "Mask-Area-C",
+          "EquipLoc2": "n/a"
+        }
+      ],
+      "FormData": [
+        {
+          "FormDataId": "FD-0884-001",
+          "Start": "2026-10-28 06:50",
+          "End": "2026-10-28 09:15",
+          "DurationHr": "2.42",
+          "Resources": "AF Crew 1, QA Tech 1",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-AF-NNSY",
+          "Ws1": "WS-AF-04",
+          "Ws2": "n/a",
+          "Ws3": "n/a",
+          "DelayCode1": "n/a",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        },
+        {
+          "FormDataId": "FD-0884-002",
+          "Start": "2026-11-03 08:00",
+          "End": "2026-11-03 10:20",
+          "DurationHr": "2.33",
+          "Resources": "AF Crew 1, QA Tech 1",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-AF-NNSY",
+          "Ws1": "WS-AF-04",
+          "Ws2": "n/a",
+          "Ws3": "n/a",
+          "DelayCode1": "n/a",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        }
+      ],
+      "FormConfig": {
+        "AllocationMethod": "AF",
+        "Status": "Closed",
+        "FormStatus": "Complete"
+      },
+      "FormLog": [
+        {
+          "Timestamp": "2026-10-25 11:30",
+          "Action": "Form created",
+          "User": "ie.chen",
+          "Note": "Asset-family only path"
+        },
+        {
+          "Timestamp": "2026-11-03 10:25",
+          "Action": "Form closed",
+          "User": "ie.chen",
+          "Note": "Both production runs complete; form closed"
+        }
+      ]
+    },
+    {
+      "FormIdUnique": "F-71-0885-NNSY",
+      "FormId": "F-71-0885",
+      "PoiId": "POI-4419",
+      "PoiName": "Hydroblast <200 lbs / Any Size / No CCR-CPC-MCR",
+      "Shipyard": "NNSY",
+      "AllocationMethod": "AG",
+      "Status": "Open",
+      "FormStatus": "In Process",
+      "PdIndex": "PD-4419-05",
+      "ProcessSteps": [
+        {
+          "ProcessStepId": "PS-117",
+          "ProcessStepDescription": "Hydroblast surface to bare metal, <200 lb component",
+          "NextStepId": "PS-118",
+          "AlternateStepId": "n/a",
+          "Connector": "Continue",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "16",
+          "MedianProcessTime": "26",
+          "MaxProcessTime": "42",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "6",
+          "MaxHoldTime": "18",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "11",
+          "MaxWaitTime": "32",
+          "EquipLoc1": "HB-Bay-3 / Hydroblast Unit 12",
+          "EquipLoc2": "Support Fixture SF-11"
+        },
+        {
+          "ProcessStepId": "PS-118",
+          "ProcessStepDescription": "Inspect blasted surface / QA hold point",
+          "NextStepId": "PS-119",
+          "AlternateStepId": "PS-120",
+          "Connector": "Pass to Next / Fail to Rework",
+          "ShapeType": "Decision",
+          "Path": "Main",
+          "MinProcessTime": "5",
+          "MedianProcessTime": "11",
+          "MaxProcessTime": "20",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "6",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "18",
+          "MaxWaitTime": "50",
+          "EquipLoc1": "QA-Station-2",
+          "EquipLoc2": "n/a"
+        },
+        {
+          "ProcessStepId": "PS-119",
+          "ProcessStepDescription": "Mask / protect adjacent surfaces",
+          "NextStepId": "END",
+          "AlternateStepId": "n/a",
+          "Connector": "Complete",
+          "ShapeType": "Process",
+          "Path": "Main",
+          "MinProcessTime": "11",
+          "MedianProcessTime": "19",
+          "MaxProcessTime": "32",
+          "MinHoldTime": "0",
+          "MedianHoldTime": "0",
+          "MaxHoldTime": "0",
+          "MinWaitTime": "0",
+          "MedianWaitTime": "6",
+          "MaxWaitTime": "16",
+          "EquipLoc1": "Mask-Area-A",
+          "EquipLoc2": "n/a"
+        }
+      ],
+      "FormData": [
+        {
+          "FormDataId": "FD-0885-001",
+          "Start": "2026-11-25 07:30",
+          "End": "2026-11-25 10:05",
+          "DurationHr": "2.58",
+          "Resources": "AG Team B, QA Tech 2",
+          "SimTo": "POI-4102",
+          "AssetGroup": "AG-HB-NNSY",
+          "Ws1": "WS-HB-12",
+          "Ws2": "WS-MASK-01",
+          "Ws3": "n/a",
+          "DelayCode1": "n/a",
+          "DelayCode2": "n/a",
+          "DelayCode3": "n/a"
+        }
+      ],
+      "FormConfig": {
+        "AllocationMethod": "AG",
+        "Status": "Open",
+        "FormStatus": "In Process"
+      },
+      "FormLog": [
+        {
+          "Timestamp": "2026-11-22 09:15",
+          "Action": "Form created",
+          "User": "ie.smith",
+          "Note": "Asset-group only allocation"
+        },
+        {
+          "Timestamp": "2026-11-25 10:10",
+          "Action": "First run recorded",
+          "User": "supervisor.lee",
+          "Note": "Production data captured"
+        }
+      ]
+    }
+  ]
+}

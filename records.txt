@@ -33,3 +33,4 @@ WEDNESDAY RECAP
 
 THURSDAY
 1. Going to test to make sure it's really broken the way I think it is. I'll fix it and back it up to Git
+2. There were very minor typos because I have made so many new JSON files that I wasn't sourcing properties correctly, other than that it works fine, it appeared broken because the latest JSOn file was not variated
