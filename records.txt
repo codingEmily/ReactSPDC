@@ -1,0 +1,35 @@
+MONDAY NIGHT RECAP
+PRIORITY - 
+    1. Figure out how to fetch unique form data through the ViewShipyards function, or replace ViewShipyards function.
+    2. Display unique form data in the shipyard data box 
+    3. Once data-loaded, style/format a bit better
+
+     TUESDAY GOALS: 
+     1. load dynamic unique form data to data box
+     2. Take a reward break
+     3. Create the PP data components with live data
+     4. Complete six hrs of efforts
+     --
+     RESET: 12:30 TUESDAY while working with Charles to hash out data structure and content (generating new JSON for actual needs), will work on visual aspect of GUI, create static components to later be made live
+
+TUESDAY NIGHT RECAP
+I am pretty happy with function and styling of the form data box. I am now working from a different JSON file than I have been. Charles sent me one that is structured correctly, meaning it contains data for 5 forms for 1 process for 1 shipyard.
+
+I have begun setting up PP_Data. It has to receive the selectedForm (selectedFormIDUnique) data as a prop, so I renamed Header to Main so that it makes sense to have PP_Data run through that file. I will probably separate Main into a Header subcomponent and of course the PP_Data subcomponent
+
+The next step is to have PP_Data receive, filter, and display all process step data, with the form alignment box INSIDE each process step, and all process steps displayed in order INSIDE the PP_Data component, which is then run thorugh Main (or later, App)
+
+Today I kept wandering away from work, exhausted with it, but did a good job of returning, probably put in about 7hrs, more if time I spent mentally crying over it is counted. I do think I got a lot done behind the scenes
+
+** I used chatGPT for styling and individual logic, Grok where project context is required
+     
+WEDNESDAY PRIORITIES
+1. Finish the PP_Data section entirely, including at least somewhat styling it decently, everything in its place
+2. Create the "tabs" nav feature w/ the pages hooked up
+
+WEDNESDAY RECAP
+1. Started well, struggled to stay sitting down but did okay
+2. Anne was here for an hour and then I REALLY struggled to sit back down and get back to work. When I did, I decided to explore with VSC Agents- and broke the app. It looks cool rn, and doesn't work.
+
+THURSDAY
+1. Going to test to make sure it's really broken the way I think it is. I'll fix it and back it up to Git

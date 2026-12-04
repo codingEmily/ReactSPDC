@@ -1,0 +1,65 @@
+:root {
+  /* BRAND */
+  --brand-name: "SPDC";
+  --color-primary: #1f4e79;
+  --color-primary-text: #ffffff;
+
+  /* TYPOGRAPHY */
+  --font-primary: "Segoe UI", sans-serif;
+  --font-secondary: "Segoe UI", sans-serif;
+
+  --font-size-logo: 18px;
+  --font-size-heading: 11px;
+  --font-size-label: 8px;
+  --font-size-small: 7px;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  /* BACKGROUNDS */
+  --color-background: #e8e8e8;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f4f8fb;
+
+  /* ACCENTS */
+  --color-accent: #c65911;
+  --color-accent-background: #fff7f0;
+
+  /* TEXT COLORS*/
+  --color-text-primary: #333333;
+  --color-text-secondary: #555555;
+  --color-text-muted: #444444;
+  --color-text-accent: #5a2a0a;
+
+  /* BORDERS */
+  --color-border: #8aa8c4;
+  --border-width: 1px;
+  --border-style: solid;
+  --border-radius: 0px;
+
+  /* SHADOWS */
+  --shadow-card: none;
+  --shadow-panel: none;
+  --shadow-dropdown: none;
+
+  /* SPACING */
+  --spacing-xs: 3px;
+  --spacing-sm: 4px;
+  --spacing-md: 6px;
+  --spacing-lg: 8px;
+  --spacing-xl: 10px;
+
+  /* COMPONENTS */
+  --color-alignment-header: #c65911;
+  --color-alignment-border: #c65911;
+  --color-alignment-background: #fff7f0;
+
+  --color-section-header: #1f4e79;
+  --color-section-header-text: #ffffff;
+
+  --color-status-bar: #d0d0d0;
+
+  /* LAYOUT */
+  --app-min-width: 1100px;
+  --app-min-height: 620px;
+}
