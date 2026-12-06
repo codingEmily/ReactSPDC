@@ -1,10 +1,38 @@
-import Main from "./components/Main"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { useState } from "react"
+import Header from "./components/Header"
+import PP_Data from "./components/PP_Data"
+import Form_Data from "./components/Form_Data"
+import Form_Config from "./components/Form_Config"
+import Form_Log from "./components/Form_Log"
+import Error_Pivot from "./components/Error_Pivot"
+import Decision_Config from "./components/Decision_Config"
+
+import Nav from "./components/Nav"
 
 function App() {
+  const [selectedFormIdUnique, setSelectedFormIdUnique] = useState("")
+
   return (
     <>
-      <Main></Main>
+      <BrowserRouter>
+        <Header
+          selectedFormIdUnique={selectedFormIdUnique}
+          setSelectedFormIdUnique={setSelectedFormIdUnique}></Header>
+        <Nav></Nav>
+        <main>
+          <Routes>
+            <Route
+              path='/PP_Data'
+              element={<PP_Data selectedFormIdUnique={selectedFormIdUnique}></PP_Data>}></Route>
+            <Route path='/Form_Data' element={<Form_Data></Form_Data>}></Route>
+            <Route path='/Form_Config' element={<Form_Config></Form_Config>}></Route>
+            <Route path='/Form_Log' element={<Form_Log />}></Route>
+            <Route path='/Error_Pivot' element={<Error_Pivot></Error_Pivot>}></Route>
+            <Route path='/Decision_Config' element={<Decision_Config></Decision_Config>}></Route>
+          </Routes>
+        </main>
+      </BrowserRouter>
     </>
   )
 }

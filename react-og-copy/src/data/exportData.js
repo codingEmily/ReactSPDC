@@ -31,4 +31,4 @@ export function getProcessSteps(uniqueFormID) {
 
   return form.ProcessSteps
 }
-console.log("individual form", getIndividualForm("F-71-0881-NNSY"))
+console.log("individual 0881 form from exportData", getIndividualForm("F-71-0881-NNSY"))
