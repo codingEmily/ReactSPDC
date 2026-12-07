@@ -6,6 +6,7 @@ import hydroblastData from "./Hydroblast.json" with { type: "json" }
 export const forms = hydroblastData.Forms
 export const allProcessSteps = hydroblastData.Forms.ProcessSteps
 
+console.log("ALL FORMS, ALL DATA, from exportData.js", forms)
 export function getFormHeader(uniqueFormID) {
   const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
   if (!form) return null
@@ -31,4 +32,25 @@ export function getProcessSteps(uniqueFormID) {
 
   return form.ProcessSteps
 }
-console.log("individual 0881 form from exportData", getIndividualForm("F-71-0881-NNSY"))
+// console.log("individual 0881 form from exportData", getIndividualForm("F-71-0881-NNSY"))
+
+export function getFormData(uniqueFormID) {
+  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
+  if (!form) return null
+
+  return form.FormData.at(0)
+}
+
+export function getFormConfig(uniqueFormID) {
+  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
+  if (!form) return null
+
+  return form.FormConfig
+}
+
+export function getFormLog(uniqueFormID) {
+  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
+  if (!form) return null
+
+  return form.FormLog
+}

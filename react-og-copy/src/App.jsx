@@ -9,9 +9,10 @@ import Error_Pivot from "./components/Error_Pivot"
 import Decision_Config from "./components/Decision_Config"
 
 import Nav from "./components/Nav"
+import { forms } from "./data/exportData"
 
 function App() {
-  const [selectedFormIdUnique, setSelectedFormIdUnique] = useState("")
+  const [selectedFormIdUnique, setSelectedFormIdUnique] = useState(forms[0].FormIdUnique)
 
   return (
     <>
@@ -25,11 +26,27 @@ function App() {
             <Route
               path='/PP_Data'
               element={<PP_Data selectedFormIdUnique={selectedFormIdUnique}></PP_Data>}></Route>
-            <Route path='/Form_Data' element={<Form_Data></Form_Data>}></Route>
-            <Route path='/Form_Config' element={<Form_Config></Form_Config>}></Route>
-            <Route path='/Form_Log' element={<Form_Log />}></Route>
-            <Route path='/Error_Pivot' element={<Error_Pivot></Error_Pivot>}></Route>
-            <Route path='/Decision_Config' element={<Decision_Config></Decision_Config>}></Route>
+            <Route
+              path='/Form_Data'
+              element={<Form_Data selectedFormIdUnique={selectedFormIdUnique} />}></Route>
+            <Route
+              path='/Form_Config'
+              element={
+                <Form_Config selectedFormIdUnique={selectedFormIdUnique}></Form_Config>
+              }></Route>
+            <Route
+              path='/Form_Log'
+              element={<Form_Log selectedFormIdUnique={selectedFormIdUnique} />}></Route>
+            <Route
+              path='/Error_Pivot'
+              element={
+                <Error_Pivot selectedFormIdUnique={selectedFormIdUnique}></Error_Pivot>
+              }></Route>
+            <Route
+              path='/Decision_Config'
+              element={
+                <Decision_Config selectedFormIdUnique={selectedFormIdUnique}></Decision_Config>
+              }></Route>
           </Routes>
         </main>
       </BrowserRouter>

@@ -23,7 +23,10 @@
 
   /* ACCENTS */
   --color-accent: #c65911;
-  --color-accent-background: #fff7f0;
+  --color-accent-background: #ffca8a;
+  --color-alignment-header: #c65911;
+  --color-alignment-border: #c65911;
+  --color-alignment-background: #fff7f0;
 
   /* TEXT COLORS*/
   --color-text-primary: #333333;
