@@ -42,5 +42,9 @@ FRIDAY GOALS-
 
 SATURDAY
 Git just SAVED me from an AI mess lol. But nothing lost and not much time wasted. It was a good try.
-
 Now slowly settting up nav on my own.
+
+MONDAY GOALS
+Since I don't have JSON for all fields, I'll make up stuff for now, since backend isn't really what Charles cares about
+1. Redesigning some of what exists to look better, fields to be toggled
+2. Re-naming classes to be more suitable

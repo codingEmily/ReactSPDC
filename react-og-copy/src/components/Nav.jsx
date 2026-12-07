@@ -2,12 +2,12 @@ import { NavLink } from "react-router-dom"
 
 export default function Nav() {
   return (
-    <nav className='navbar'>
+    <nav className='nav-bar'>
       {/* <div className='navbar-brand'>
         <NavLink to='/'>PP_Data</NavLink>
       </div> */}
-      <ul>
-        <li>
+      <ul className='nav-list'>
+        <li className='nav-links'>
           <NavLink to='/PP_Data'>PP_Data</NavLink>
         </li>
         <li>

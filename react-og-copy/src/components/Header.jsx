@@ -4,10 +4,10 @@ import { getFormHeader } from "../data/exportData"
 import PP_Data from "./PP_Data"
 
 export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }) {
-  const [formData, setFormData] = useState(null)
+  const [formInfo, setFormInfo] = useState(null)
 
   useEffect(() => {
-    setFormData(getFormHeader(selectedFormIdUnique))
+    setFormInfo(getFormHeader(selectedFormIdUnique))
   }, [selectedFormIdUnique])
 
   return (
@@ -18,7 +18,7 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
           <select
             value={selectedFormIdUnique}
             onChange={(e) => setSelectedFormIdUnique(e.target.value)}>
-            <option value={""} disabled hidden></option>
+            <option value={"SELECT A FORM"} disabled hidden></option>
             {forms.map((form) => (
               <option key={form.FormIdUnique} value={form.FormIdUnique}>
                 {form.FormIdUnique} | {form.FormStatus} | {form.FormId}
@@ -32,12 +32,12 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
           <div className='form-summary__group'>
             <div className='form-summary__field'>
               <span className='form-summary__label'>Form Id</span>
-              {formData?.FormId}
+              {formInfo?.FormId}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>Poi Name</span>
-              {formData?.PoiName}
+              {formInfo?.PoiName}
             </div>
           </div>
 
@@ -45,17 +45,17 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
           <div className='form-summary__group form-summary__group--right'>
             <div className='form-summary__field'>
               <span className='form-summary__label'>Poi Id</span>
-              {formData?.PoiId}
+              {formInfo?.PoiId}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>FormId Unique</span>
-              {formData?.FormIdUnique}
+              {formInfo?.FormIdUnique}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>Shipyard</span>
-              {formData?.Shipyard}
+              {formInfo?.Shipyard}
             </div>
           </div>
         </div>
