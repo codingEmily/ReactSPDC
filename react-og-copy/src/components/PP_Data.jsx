@@ -131,7 +131,7 @@ function Process_Step({ process }) {
             </div>
           </section>
         </div>
-        y<FA_Box></FA_Box>
+        <FA_Box></FA_Box>
       </div>
     </>
   )

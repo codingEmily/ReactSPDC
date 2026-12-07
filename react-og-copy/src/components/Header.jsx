@@ -14,6 +14,8 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
     <>
       <header>
         <div className='form-selector'>
+          <div className='logo'>SPDC</div>
+
           <span className='form-selector__label'>Form</span>
           <select
             value={selectedFormIdUnique}
