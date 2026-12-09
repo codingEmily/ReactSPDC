@@ -48,3 +48,10 @@ MONDAY GOALS
 Since I don't have JSON for all fields, I'll make up stuff for now, since backend isn't really what Charles cares about
 1. Redesigning some of what exists to look better, fields to be toggled
 2. Re-naming classes to be more suitable
+
+TUESDAY GOALS
+1. Building Decision_Config with entirely static placeholder data
+2. Beginning my personal re-design of the SPDC, starting with PP_Data
+    (a) Go for SIMPLICITY, READABILITY, PRACTICALITY, USEABILITY, and style
+    (b) keep all component styled similarly
+    (c) make categories for information and create information hierarchy where needed

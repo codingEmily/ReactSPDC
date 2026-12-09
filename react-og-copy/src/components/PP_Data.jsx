@@ -13,18 +13,19 @@ export default function PP_Data({ selectedFormIdUnique }) {
   return (
     <>
       {processSteps?.map((process, index) => (
-        <Process_Step key={index} process={process} />
+        <Process_Step key={index} process={process} index={index + 1} />
       ))}
     </>
   )
 }
 
 //
-function Process_Step({ process }) {
+function Process_Step({ process, index }) {
   return (
     <>
       {" "}
       <div className='process-step-box'>
+        <h1>{index}</h1>
         <div className='process-step-details-box'>
           <section className='process-step__details'>
             <div>
