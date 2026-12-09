@@ -64,46 +64,7 @@ function Process_Step({ process, index }) {
               {process?.Path}
             </div>
           </section>
-
-          <section className='process-step__timings'>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'> Min</span>
-              {process?.MinProcessTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'> Med</span>
-              {process?.MedianProcessTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Max</span>
-              {process?.MaxProcessTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Min</span>
-              {process.MinHoldTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Med</span>
-              {process?.MedianHoldTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Max</span>
-              {process?.MaxHoldTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Min</span>
-              {process?.MinWaitTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Med</span>
-              {process?.MedianWaitTime}
-            </div>
-            <div className='process-step__metric'>
-              <span className='process-step__metric-label'>Max</span>
-              {process?.MaxWaitTime}
-            </div>
-          </section>
-
+          {/*  */}
           <section className='process-step__details'>
             {" "}
             <div>
@@ -132,8 +93,69 @@ function Process_Step({ process, index }) {
             </div>
           </section>
         </div>
+        <Times_Box process={process}></Times_Box>
+
         <FA_Box></FA_Box>
       </div>
+    </>
+  )
+}
+
+function Times_Box({ process }) {
+  return (
+    <>
+      <section className='times-box'>
+        <section className='times-sections'>
+          {" "}
+          <div className='title'>Process Time</div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'> Min</span>
+            <span>{process?.MinProcessTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'> Med</span>
+            <span>{process?.MedianProcessTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Max</span>
+            <span>{process?.MaxProcessTime}</span>
+          </div>
+        </section>
+        {/*  */}
+        <section className='times-sections'>
+          {" "}
+          <div className='title'>Hold Time</div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Min</span>
+            <span> {process.MinHoldTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Med</span>
+            <span> {process?.MedianHoldTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Max</span>
+            <span>{process?.MaxHoldTime}</span>
+          </div>
+        </section>
+        {/*  */}
+        <section className='times-sections'>
+          <div className='title'>Wait Time</div>
+
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Min</span>
+            <span>{process?.MinWaitTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Med</span>
+            <span> {process?.MedianWaitTime}</span>
+          </div>
+          <div className='times-details-boxes'>
+            <span className='process-step__metric-label'>Max</span>
+            <span> {process?.MaxWaitTime}</span>
+          </div>
+        </section>
+      </section>
     </>
   )
 }
@@ -142,6 +164,7 @@ function FA_Box() {
   return (
     <>
       <section className='fa-box'>
+        <div className='title fa-title'>Form Alignment</div>
         <div>
           <span className='process-step__metric-label'>Location</span>
           ING-PANEL1

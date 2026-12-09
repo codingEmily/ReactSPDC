@@ -11,7 +11,8 @@ html {
   color: var(--color-text-primary);
   background: var(--color-background);
   font-family: var(--font-primary);
-  font-size: var(--font-size-heading);
+  /* font-size: var(--font-size-heading); */
+  font-size: 12px;
   font-weight: var(--font-weight-regular);
 }
 
@@ -26,16 +27,6 @@ body {
   min-height: var(--app-min-height);
   padding: var(--spacing-lg);
 }
-/* --brand-name: "SPDC";
---color-primary: #1f4e79;
---color-primary-text: #ffffff;
---font-primary: "Segoe UI", sans-serif;
---font-secondary: "Segoe UI", sans-serif;
-
---font-size-logo: 18px;
-*/
-
-/* TYPOGRAPHY */
 
 .logo {
   color: --color-primary-text;
@@ -137,24 +128,20 @@ body {
   border: var(--border-width) var(--border-style) var(--color-border);
   white-space: nowrap;
 }
-
 .form-summary__group {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   gap: var(--spacing-xl);
 }
-
 .form-summary__group--right {
   margin-left: auto;
 }
-
 .form-summary__field {
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
 }
-
 .form-summary__label {
   color: var(--color-text-secondary);
   font-size: var(--font-size-label);
@@ -162,6 +149,7 @@ body {
   text-transform: uppercase;
 }
 
+/* PP_DATA LARGE containers */
 /* Tab page containers */
 .form-log-box,
 .form-config-box,
@@ -193,19 +181,31 @@ body {
 .process-step-details-box {
   width: calc(100% - 200px);
 }
-.fa-box {
-  color: --color-accent;
+
+.times-box {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid var(--color-primary);
+  border-collapse: collapse;
+}
+.times-sections {
   display: flex;
   flex-direction: column;
+}
+
+.fa-box {
+  display: flex;
+  flex-direction: column;
+  color: --color-accent;
   width: 200px;
   min-height: 200px;
-  margin-bottom: var(--spacing-md);
   padding: var(--spacing-md);
   gap: var(--spacing-md);
   background: var(--color-accent-background);
   border: var(--border-width) var(--border-style) var(--color-alignment-border);
 }
 
+/* PP_DATA small containers */
 .process-step__details {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -218,12 +218,11 @@ body {
   overflow-wrap: anywhere;
   background: var(--color-surface-secondary);
   border: var(--border-width) var(--border-style) var(--color-border);
-}
-
-.process-step__timings {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: var(--spacing-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
 }
 
 .process-step__metric {
@@ -236,33 +235,28 @@ body {
 .process-step__metric-label,
 .dec-config-metric-label {
   display: block;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-label);
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .process-step__metric:nth-child(3n + 1) {
   border-left: 2px var(--border-style) var(--color-primary);
 }
 
-/* Form alignment panel */
-.process-step__alignment {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-lg);
-  color: var(--color-text-primary);
-  background: var(--color-alignment-background);
-  border: var(--border-width) var(--border-style) var(--color-alignment-border);
-  font-weight: var(--font-weight-regular);
-  text-align: center;
-}
-
 .error-pivot-data-rows {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  /* border: 1px solid black; */
 }
 .error-pivot-data-rows * {
-  margin-bottom: 5px;
+  margin-bottom: 10px;
+  /* border: 1px solid black; */
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-background);
+  padding: 5px 5px 5px 15px;
 }
 .error-pivot-form {
   display: flex;
@@ -273,6 +267,8 @@ body {
 .error-pivot-data-names {
   font-weight: 800;
   margin-bottom: 10px;
+  width: 100%;
+  background-color: var(--color-primary-text);
 }
 
 .title {
@@ -281,17 +277,24 @@ body {
   justify-content: center;
   background-color: var(--color-primary);
   color: var(--color-background);
-  margin: 1px;
-  padding: 3px;
+  padding: 5px;
   font-weight: 600;
   font-size: 14px;
+  width: 100%;
+  width: max-content;
+}
+.fa-title {
+  background-color: var(--color-accent);
+  color: white;
 }
 
 .dec-config-iteration {
   display: flex;
   flex-direction: column;
+  background-color: red;
 }
 .dec-config-details {
   display: flex;
   flex-direction: column;
+  background-color: red;
 }
