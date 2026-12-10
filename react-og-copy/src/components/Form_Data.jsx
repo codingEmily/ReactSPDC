@@ -17,6 +17,18 @@ export default function Form_Data({ selectedFormIdUnique }) {
         <section className='process-step__details'>
           {" "}
           <div>
+            <span className='process-step__metric-label'> Form Data ID</span>
+            {formData?.FormDataId}
+          </div>{" "}
+          <div>
+            <span className='process-step__metric-label'> POI</span>
+            {formHeader?.PoiId}
+          </div>
+        </section>
+        {/*  */}
+        <section className='process-step__details'>
+          {" "}
+          <div>
             <span className='process-step__metric-label'> Start</span>
             {formData?.Start}
           </div>
@@ -27,10 +39,6 @@ export default function Form_Data({ selectedFormIdUnique }) {
           <div>
             <span className='process-step__metric-label'> {"Duration (hr)"} </span>
             {formData?.DurationHr}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> Form Data ID</span>
-            {formData?.FormDataId}
           </div>
         </section>
 
@@ -48,10 +56,6 @@ export default function Form_Data({ selectedFormIdUnique }) {
           <div>
             <span className='process-step__metric-label'> AssetGroup </span>
             {formData?.AssetGroup}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> POI</span>
-            {formHeader?.PoiId}
           </div>
           {/* BELOW IS UNDONE, remove when done */}
           <div>

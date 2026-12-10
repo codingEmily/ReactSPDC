@@ -1,103 +1,92 @@
 import { getProcessSteps } from "../data/exportData"
-import { useState, useEffect } from "react"
 
 export default function PP_Data({ selectedFormIdUnique }) {
-  const [processSteps, setProcessSteps] = useState([])
-
-  useEffect(() => {
-    setProcessSteps(getProcessSteps(selectedFormIdUnique))
-  }, [selectedFormIdUnique])
+  const processSteps = getProcessSteps(selectedFormIdUnique)
 
   // console.log(processSteps)
 
   return (
     <>
       {processSteps?.map((process, index) => (
-        <Process_Step key={index} process={process} index={index + 1} />
+        <Process_Step key={index} process={process} count={index + 1} />
       ))}
     </>
   )
 }
 
 //
-function Process_Step({ process, index }) {
+function Process_Step({ process, count }) {
   return (
-    <>
-      {" "}
-      <div className='process-step-box'>
-        <h1>{index}</h1>
+    <details className='process-step-box'>
+      <summary className='process-step__summary'>
+        <span className='process-step__number'>{count}</span>
+        <section className='process-step__details process-step__summary-details'>
+          <div>
+            <span className='process-step__metric-label'>Process Step</span>
+            {process?.ProcessStepId}
+          </div>
+          <div>
+            <span className='process-step__metric-label'>Process Step Desc.</span>
+            {process?.ProcessStepDescription}
+          </div>
+          <div>
+            <span className='process-step__metric-label'>Next Step</span>
+            {process?.NextStepId}
+          </div>
+        </section>
+        <span className='process-step__toggle-label'></span>
+      </summary>
+      <div className='process-step__expanded'>
         <div className='process-step-details-box'>
           <section className='process-step__details'>
             <div>
-              {" "}
-              <span className='process-step__metric-label'> Process Step</span>
-              {process?.ProcessStepId}
-            </div>
-            <div>
-              {" "}
-              <span className='process-step__metric-label'> Procss Step Desc.</span>
-              {process?.ProcessStepDescription}
-            </div>
-            <div>
-              {" "}
-              <span className='process-step__metric-label'> Next Step</span>
-              {process?.NextStepId}
-            </div>
-            <div>
-              {" "}
-              <span className='process-step__metric-label'> Alternate Step Id</span>
+              <span className='process-step__metric-label'>Alternate Step Id</span>
               {process?.AlternateStepId}
             </div>
             <div>
-              {" "}
-              <span className='process-step__metric-label'> Connector</span>
+              <span className='process-step__metric-label'>Connector</span>
               {process?.Connector}
             </div>
             <div>
-              {" "}
-              <span className='process-step__metric-label'> Shape Type</span>
+              <span className='process-step__metric-label'>Shape Type</span>
               {process?.ShapeType}
             </div>
             <div>
-              {" "}
-              <span className='process-step__metric-label'> Path</span>
+              <span className='process-step__metric-label'>Path</span>
               {process?.Path}
             </div>
           </section>
-          {/*  */}
           <section className='process-step__details'>
-            {" "}
             <div>
-              <span className='process-step__metric-label'> Work Step Id</span>
+              <span className='process-step__metric-label'>Work Step Id</span>
               WDS-ADT-GAT
             </div>
             <div>
-              <span className='process-step__metric-label'> Work Step</span>
-              {process?.ProcessStepDescription.trim().split(/\s+/).slice(0, 2).join(" ")}
+              <span className='process-step__metric-label'>Work Step</span>
+              {process?.ProcessStepDescription?.trim().split(/\s+/).slice(0, 2).join(" ")}
             </div>
             <div>
-              <span className='process-step__metric-label'> Transport</span>
+              <span className='process-step__metric-label'>Transport</span>
               Bicycle
             </div>
             <div>
-              <span className='process-step__metric-label'> Asset Group</span>
+              <span className='process-step__metric-label'>Asset Group</span>
               {process?.EquipLoc1}
             </div>
             <div>
-              <span className='process-step__metric-label'> SimTo</span>
+              <span className='process-step__metric-label'>SimTo</span>
               n/a
             </div>
             <div>
-              <span className='process-step__metric-label'> Dec_Yes_Prob</span>
+              <span className='process-step__metric-label'>Dec_Yes_Prob</span>
               n/a
             </div>
           </section>
         </div>
         <Times_Box process={process}></Times_Box>
-
         <FA_Box></FA_Box>
       </div>
-    </>
+    </details>
   )
 }
 

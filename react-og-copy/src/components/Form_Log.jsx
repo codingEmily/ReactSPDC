@@ -11,18 +11,22 @@ export default function Form_Log({ selectedFormIdUnique }) {
   return (
     <>
       {formLog?.map((log, index) => (
-        <Each_Log key={index} log={log} />
+        <Each_Log key={index} log={log} count={index + 1} />
       ))}
     </>
   )
 }
 
 //
-function Each_Log({ log }) {
+function Each_Log({ log, count }) {
   return (
     <>
       {" "}
       <div className='form-log-box'>
+        <span className='title'>
+          {"Log  "}
+          {count}
+        </span>
         <section className='process-step__details'>
           <div>
             {" "}

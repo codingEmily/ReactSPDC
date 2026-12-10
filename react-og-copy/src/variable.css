@@ -63,6 +63,6 @@
   --color-status-bar: #d0d0d0;
 
   /* LAYOUT */
-  --app-min-width: 1100px;
-  --app-min-height: 620px;
+  --app-min-width: 0px;
+  --app-min-height: 100vh;
 }
