@@ -7,7 +7,7 @@ export default function Form_Log({ selectedFormIdUnique }) {
   useEffect(() => {
     setFormLog(getFormLog(selectedFormIdUnique))
   }, [selectedFormIdUnique])
-
+  console.log("Form Log: ", formLog)
   return (
     <>
       {formLog?.map((log, index) => (
@@ -31,22 +31,22 @@ function Each_Log({ log, count }) {
           <div>
             {" "}
             <span className='process-step__metric-label'> Log Action</span>
-            {log?.Action}
+            {log?.LogCat}
           </div>
           <div>
             {" "}
             <span className='process-step__metric-label'>Description</span>
-            {log?.Note}
+            {log?.Description}
           </div>
           <div>
             {" "}
             <span className='process-step__metric-label'>User ID</span>
-            {log?.User}
+            {log?.UserID}
           </div>
           <div>
             {" "}
             <span className='process-step__metric-label'> Timestamp </span>
-            {log?.Timestamp}
+            {log?.EntryDate}
           </div>
         </section>
       </div>

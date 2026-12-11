@@ -1,7 +1,6 @@
 import { useEffect, useState, useMemo } from "react"
-import { forms } from "../data/exportData"
-import { getFormHeader } from "../data/exportData"
-import PP_Data from "./PP_Data"
+import { allData } from "../data/exportData"
+import { getFormHeader, getFormConfig } from "../data/exportData"
 
 export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }) {
   const [formInfo, setFormInfo] = useState(null)
@@ -21,9 +20,9 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
             value={selectedFormIdUnique}
             onChange={(e) => setSelectedFormIdUnique(e.target.value)}>
             <option value={"SELECT A FORM"} disabled hidden></option>
-            {forms.map((form) => (
-              <option key={form.FormIdUnique} value={form.FormIdUnique}>
-                {form.FormIdUnique} | {form.FormStatus} | {form.FormId}
+            {allData.Form_Config.map((form) => (
+              <option key={form.FormIDUnique} value={form.FormIDUnique}>
+                {form.FormIDUnique} | {form.Form_Status} | {form.FormID}
               </option>
             ))}
           </select>

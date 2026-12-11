@@ -1,4 +1,4 @@
-import { getFormHeader, getIndividualForm, getFormConfig } from "../data/exportData"
+import { getFormHeader, getFormConfig } from "../data/exportData"
 import { useState, useEffect } from "react"
 
 export default function Form_Config({ selectedFormIdUnique }) {

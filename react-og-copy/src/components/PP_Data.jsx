@@ -3,7 +3,7 @@ import { getProcessSteps } from "../data/exportData"
 export default function PP_Data({ selectedFormIdUnique }) {
   const processSteps = getProcessSteps(selectedFormIdUnique)
 
-  // console.log(processSteps)
+  console.log("PROCESS STEPS", processSteps, "UNIQUE FORM ID", selectedFormIdUnique)
 
   return (
     <>
@@ -23,15 +23,15 @@ function Process_Step({ process, count }) {
         <section className='process-step__details process-step__summary-details'>
           <div>
             <span className='process-step__metric-label'>Process Step</span>
-            {process?.ProcessStepId}
+            {process?.["Process Step ID"] || "N/A"}
           </div>
           <div>
             <span className='process-step__metric-label'>Process Step Desc.</span>
-            {process?.ProcessStepDescription}
+            {process?.["Process Step Description"] || "N/A"}
           </div>
           <div>
             <span className='process-step__metric-label'>Next Step</span>
-            {process?.NextStepId}
+            {process?.["Next Step ID"] || "N/A"}
           </div>
         </section>
         <span className='process-step__toggle-label'></span>
@@ -41,50 +41,50 @@ function Process_Step({ process, count }) {
           <section className='process-step__details'>
             <div>
               <span className='process-step__metric-label'>Alternate Step Id</span>
-              {process?.AlternateStepId}
+              {process?.["Alternate Step ID"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Connector</span>
-              {process?.Connector}
+              {process?.["Normalized Connector Label"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Shape Type</span>
-              {process?.ShapeType}
+              {process?.["Shape Type"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Path</span>
-              {process?.Path}
+              {process?.["Path"] || "N/A"}
             </div>
           </section>
           <section className='process-step__details'>
             <div>
               <span className='process-step__metric-label'>Work Step Id</span>
-              WDS-ADT-GAT
+              {process?.["Work_Step_ID"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Work Step</span>
-              {process?.ProcessStepDescription?.trim().split(/\s+/).slice(0, 2).join(" ")}
+              {process?.["Work_Step"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Transport</span>
-              Bicycle
+              {process?.["Transport Method"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Asset Group</span>
-              {process?.EquipLoc1}
+              {process?.["AssetGroup"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>SimTo</span>
-              n/a
+              {process?.["SimTo"] || "N/A"}
             </div>
             <div>
               <span className='process-step__metric-label'>Dec_Yes_Prob</span>
-              n/a
+              {process?.["Dec_YES_Prob_Avg"] || "N/A"}
             </div>
           </section>
         </div>
         <Times_Box process={process}></Times_Box>
-        <FA_Box></FA_Box>
+        <FA_Box process={process}></FA_Box>
       </div>
     </details>
   )
@@ -99,15 +99,15 @@ function Times_Box({ process }) {
           <div className='title'>Process Time</div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'> Min</span>
-            <span>{process?.MinProcessTime}</span>
+            <span>{process?.["Min Process Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'> Med</span>
-            <span>{process?.MedianProcessTime}</span>
+            <span>{process?.["Medain Process Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Max</span>
-            <span>{process?.MaxProcessTime}</span>
+            <span>{process?.["Max Process Time"] || "N/A"}</span>
           </div>
         </section>
         {/*  */}
@@ -116,15 +116,15 @@ function Times_Box({ process }) {
           <div className='title'>Hold Time</div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Min</span>
-            <span> {process.MinHoldTime}</span>
+            <span>{process?.["Min Hold Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Med</span>
-            <span> {process?.MedianHoldTime}</span>
+            <span>{process?.["Medain Hold Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Max</span>
-            <span>{process?.MaxHoldTime}</span>
+            <span>{process?.["Max Hold Time"] || "N/A"}</span>
           </div>
         </section>
         {/*  */}
@@ -133,15 +133,15 @@ function Times_Box({ process }) {
 
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Min</span>
-            <span>{process?.MinWaitTime}</span>
+            <span>{process?.["Min Wait Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Med</span>
-            <span> {process?.MedianWaitTime}</span>
+            <span>{process?.["Medain Wait Time"] || "N/A"}</span>
           </div>
           <div className='times-details-boxes'>
             <span className='process-step__metric-label'>Max</span>
-            <span> {process?.MaxWaitTime}</span>
+            <span>{process?.["Max Wait Time"] || "N/A"}</span>
           </div>
         </section>
       </section>
@@ -149,34 +149,34 @@ function Times_Box({ process }) {
   )
 }
 
-function FA_Box() {
+function FA_Box({ process }) {
   return (
     <>
       <section className='fa-box'>
         <div className='title fa-title'>Form Alignment</div>
         <div>
           <span className='process-step__metric-label'>Location</span>
-          ING-PANEL1
+          <span>{process?.["Location_ID"] || "N/A"}</span>
         </div>
         <div>
           <span className='process-step__metric-label'> Resources</span>
-          Panel line, Gantry (2), Fitters (20)
+          <span>{process?.["Resources"] || "N/A"}</span>
         </div>{" "}
         <div>
           <span className='process-step__metric-label'> {"WC(sec)"} </span>
-          Structural
+          <span>{process?.["WC (sec)"] || "N/A"}</span>
         </div>{" "}
         <div>
           <span className='process-step__metric-label'> WC/AF sec</span>
-          792000
+          <span>{process?.["WC/AF (sec)"] || "N/A"}</span>
         </div>{" "}
         <div>
           <span className='process-step__metric-label'> AF</span>
-          720000
+          <span>{process?.["AF (sec)"] || "N/A"}</span>
         </div>
         <div>
           <span className='process-step__metric-label'> AG</span>
-          684000
+          <span>{process?.["AC (sec)"] || "N/A"}</span>
         </div>
       </section>
     </>

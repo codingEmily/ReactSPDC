@@ -55,3 +55,7 @@ TUESDAY GOALS
     (a) Go for SIMPLICITY, READABILITY, PRACTICALITY, USEABILITY, and style
     (b) keep all component styled similarly
     (c) make categories for information and create information hierarchy where needed
+
+THURSDAY UPDATE
+MVP is very close to done. It functions smoothly and looks nice.
+1. Main Change - need to set it up w a new JSON from Charles, which will have unorganized (realistic) property names and that will complicate the exportData logic a little, but not too badly. My plan is to run one large transformDaata function to re-align property names and then use that transformed data. But sourcing properties as property["property Name"] is perhaps an even better option.

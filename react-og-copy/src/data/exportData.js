@@ -1,56 +1,50 @@
-import hydroblastData from "./Hydroblast.json" with { type: "json" }
+import data from "./dec10_nnsy_paint_sample.json" with { type: "json " }
+console.log("CHARLES' NEW DATA", data)
 
-// export const forms = correctedData.Forms
-// export const allProcessSteps = correctedData.Forms.ProcessSteps
+export const allData = data
+export const decisionConfigData = data.Decision_Config
+export const errorPivotData = data.Error_Pivot
+export const formConfigData = data.Form_Config
+export const formDataData = data.Form_Data
+export const formLogData = data.Form_Log
+export const ppData = data.PP_Data
 
-export const forms = hydroblastData.Forms
-export const allProcessSteps = hydroblastData.Forms.ProcessSteps
-
-console.log("ALL FORMS, ALL DATA, from exportData.js", forms)
 export function getFormHeader(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
-  if (!form) return null
+  const formConfig = data.Form_Config.find((form) => form.FormIDUnique === uniqueFormID)
+  if (!formConfig) return null
   return {
-    FormId: form.FormId,
-    PoiName: form.PoiName,
-    PoiId: form.PoiId,
-    FormIdUnique: form.FormIdUnique,
-    Shipyard: form.Shipyard,
+    FormId: formConfig.FormID,
+    PoiName: formConfig.POI_Name,
+    PoiId: formConfig.POI_ID,
+    FormIdUnique: formConfig.FormIDUnique,
+    Shipyard: formConfig.Shipyard,
   }
 }
+export function getProcessSteps(uniqueFormID) {
+  const processSteps = data.PP_Data.filter((form) => form.FormIDUnique === uniqueFormID)
+  if (processSteps.length === 0) return null
 
-export function getIndividualForm(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
+  return processSteps
+}
+
+export function getFormData(uniqueFormID) {
+  const form = data.Form_Data.find((form) => form.FormIDUnique === uniqueFormID)
   if (!form) return null
 
   return form
 }
 
-export function getProcessSteps(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
-  if (!form) return null
-
-  return form.ProcessSteps
-}
-// console.log("individual 0881 form from exportData", getIndividualForm("F-71-0881-NNSY"))
-
-export function getFormData(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
-  if (!form) return null
-
-  return form.FormData.at(0)
-}
-
 export function getFormConfig(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
+  const form = data.Form_Config.find((form) => form.FormIDUnique === uniqueFormID)
   if (!form) return null
 
-  return form.FormConfig
+  return form
 }
 
 export function getFormLog(uniqueFormID) {
-  const form = forms.find((form) => form.FormIdUnique === uniqueFormID)
-  if (!form) return null
+  const formLog = data.Form_Log.filter((form) => form.FormIDUnique === uniqueFormID)
 
-  return form.FormLog
+  if (formLog.length === 0) return null
+
+  return formLog
 }
