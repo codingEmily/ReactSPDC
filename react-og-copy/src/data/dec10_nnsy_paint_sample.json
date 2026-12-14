@@ -6,14 +6,7 @@
     "generated": "2026-12-10",
     "formCount": 5,
     "sharedProcess": "P100 \u2192 P210 \u2192 P220 \u2192 P230 (Decision) \u2192 P240 \u2192 END",
-    "tabs": [
-      "PP_Data",
-      "Form_Data",
-      "Form_Config",
-      "Form_Log",
-      "Decision_Config",
-      "Error_Pivot"
-    ],
+    "tabs": ["PP_Data", "Form_Data", "Form_Config", "Form_Log", "Decision_Config", "Error_Pivot"],
     "notes": [
       "Process step data is identical across forms.",
       "P230 is the Decision. Next Step ID = P240 (pass), Alternate Step ID = P220 (rework). Present in PP_Data and Decision_Config.",
@@ -118,7 +111,7 @@
       "AssetGroup": "AG-PT-NNSY",
       "PD_Index": 1,
       "Process Step ID": "P100",
-      "Process Step Description": "Start paint process",
+      "Process Step Description": " FORM 1 Start paint process",
       "Next Step ID": "P210",
       "Alternate Step ID": "",
       "Normalized Connector Label": "",
@@ -365,7 +358,7 @@
       "AssetGroup": "AG-PT-NNSY",
       "PD_Index": 1,
       "Process Step ID": "P100",
-      "Process Step Description": "Start paint process",
+      "Process Step Description": "FORM 2 -Start paint process",
       "Next Step ID": "P210",
       "Alternate Step ID": "",
       "Normalized Connector Label": "",

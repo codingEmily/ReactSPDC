@@ -1,12 +1,12 @@
 import { useEffect, useState, useMemo } from "react"
 import { allData } from "../data/exportData"
-import { getFormHeader, getFormConfig } from "../data/exportData"
+import { getFormConfig } from "../data/exportData"
 
 export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }) {
-  const [formInfo, setFormInfo] = useState(null)
+  const [configInfo, setConfigInfo] = useState(null)
 
   useEffect(() => {
-    setFormInfo(getFormHeader(selectedFormIdUnique))
+    setConfigInfo(getFormConfig(selectedFormIdUnique))
   }, [selectedFormIdUnique])
 
   return (
@@ -33,30 +33,30 @@ export default function Header({ selectedFormIdUnique, setSelectedFormIdUnique }
           <div className='form-summary__group'>
             <div className='form-summary__field'>
               <span className='form-summary__label'>Form Id</span>
-              {formInfo?.FormId}
+              {configInfo?.FormID}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>Poi Name</span>
-              {formInfo?.PoiName}
+              {configInfo?.POI_Name}
             </div>
           </div>
 
           {/* Right group */}
           <div className='form-summary__group form-summary__group--right'>
             <div className='form-summary__field'>
-              <span className='form-summary__label'>Poi Id</span>
-              {formInfo?.PoiId}
+              <span className='form-summary__label'>Poi ID</span>
+              {configInfo?.POI_ID}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>FormId Unique</span>
-              {formInfo?.FormIdUnique}
+              {configInfo?.FormIDUnique}
             </div>
 
             <div className='form-summary__field'>
               <span className='form-summary__label'>Shipyard</span>
-              {formInfo?.Shipyard}
+              {configInfo?.Shipyard}
             </div>
           </div>
         </div>

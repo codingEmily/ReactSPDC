@@ -10,15 +10,16 @@ export const formLogData = data.Form_Log
 export const ppData = data.PP_Data
 
 export function getFormHeader(uniqueFormID) {
-  const formConfig = data.Form_Config.find((form) => form.FormIDUnique === uniqueFormID)
-  if (!formConfig) return null
-  return {
-    FormId: formConfig.FormID,
-    PoiName: formConfig.POI_Name,
-    PoiId: formConfig.POI_ID,
-    FormIdUnique: formConfig.FormIDUnique,
-    Shipyard: formConfig.Shipyard,
-  }
+  const form = data.Form_Config.find((form) => form.FormIDUnique === uniqueFormID)
+  if (!form) return null
+  // return {
+  //   FormId: formConfig.FormID,
+  //   PoiName: formConfig.POI_Name,
+  //   PoiId: formConfig.POI_ID,
+  //   FormIdUnique: formConfig.FormIDUnique,
+  //   Shipyard: formConfig.Shipyard,
+  // }
+  return form // edit so that this function does NOT return transformed data bec literally none of the other functions transform the data
 }
 export function getProcessSteps(uniqueFormID) {
   const processSteps = data.PP_Data.filter((form) => form.FormIDUnique === uniqueFormID)
