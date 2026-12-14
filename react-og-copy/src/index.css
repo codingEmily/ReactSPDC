@@ -244,33 +244,6 @@ body {
   border-left: 2px var(--border-style) var(--color-primary);
 }
 
-.error-pivot-data-rows {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  /* border: 1px solid black; */
-}
-.error-pivot-data-rows * {
-  margin-bottom: 10px;
-  /* border: 1px solid black; */
-  height: 100%;
-  width: 100%;
-  background-color: var(--color-background);
-  padding: 5px 5px 5px 15px;
-}
-.error-pivot-form {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin: 10px 160px 10px 30px;
-}
-.error-pivot-data-names {
-  font-weight: 800;
-  margin-bottom: 10px;
-  width: 100%;
-  background-color: var(--color-primary-text);
-}
-
 .title {
   display: flex;
   align-items: center;
@@ -549,26 +522,49 @@ main {
 }
 
 .error-pivot-form {
-  /* gap: 10px; */
-  margin: 0;
+  width: 100%;
+  overflow-x: auto;
 }
 
-.error-pivot-data-rows {
-  min-width: 0;
+.error-pivot-table {
+  width: 100%;
+  min-width: 720px;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
-.error-pivot-data-rows * {
-  margin-bottom: 6px;
-  display: flex;
-  font-size: 12px;
-  justify-content: center;
-  align-items: center;
+.error-pivot-table col {
+  width: 16.6667%;
 }
 
-.error-pivot-data-names {
-  font-weight: var(--font-weight-bold);
-  display: flex;
-  align-items: baseline;
+.error-pivot-table th,
+.error-pivot-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.error-pivot-table thead {
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+}
+
+.error-pivot-table thead th {
+  white-space: normal;
+}
+
+.error-pivot-table tbody th {
+  white-space: nowrap;
+}
+
+.error-pivot-table tbody tr:nth-child(even) {
+  background: var(--color-surface-secondary);
+}
+
+.error-pivot-table tbody tr:hover {
+  background: #e8f1f8;
 }
 
 .dec-config-iteration {
@@ -671,13 +667,6 @@ main {
     min-width: 105px;
   }
 
-  .error-pivot-box {
-    overflow-x: auto;
-  }
-
-  .error-pivot-form {
-    min-width: 620px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

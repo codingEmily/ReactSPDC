@@ -1,62 +1,39 @@
+import { getErrorPivot } from "../data/exportData"
+
 export default function Error_Pivot() {
+  const errorPivot = getErrorPivot()
+
   return (
-    <>
-      <div className='error-pivot-box'>
-        <div className='error-pivot-form'>
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>Form ID Unique</span>
-            <span>NNSY-DDH-2026-09</span>
-            <span>NNSY-ECD-2026-08</span>
-            <span>NNSY-DDH-2025-07</span>
-            <span>NNSY-ECD-2025-06</span>
-            <span>NNSY-DDH-2025-05</span>
-          </div>
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>Form Data Error</span>
-            <span>5</span>
-            <span>8</span>
-            <span>0</span>
-            <span>0</span>
-            <span>1</span>
-          </div>
-
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>Database Error</span>
-            <span>5</span>
-            <span>8</span>
-            <span>0</span>
-            <span>0</span>
-            <span>1</span>
-          </div>
-
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>POI Error</span>
-            <span>5</span>
-            <span>8</span>
-            <span>0</span>
-            <span>0</span>
-            <span>1</span>
-          </div>
-
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>Python Logic Error</span>
-            <span>5</span>
-            <span>8</span>
-            <span>0</span>
-            <span>0</span>
-            <span>1</span>
-          </div>
-
-          <div className='error-pivot-data-rows'>
-            <span className='error-pivot-data-names'>Total</span>
-            <span>5</span>
-            <span>8</span>
-            <span>0</span>
-            <span>0</span>
-            <span>1</span>
-          </div>
-        </div>
+    <div className='error-pivot-box'>
+      <div className='error-pivot-form'>
+        <table className='error-pivot-table'>
+          <colgroup>
+            <col span='6' />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope='col'>Form ID Unique</th>
+              <th scope='col'>Form Data Error</th>
+              <th scope='col'>Database Error</th>
+              <th scope='col'>POI Error</th>
+              <th scope='col'>Python Logic Error</th>
+              <th scope='col'>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {errorPivot.map((log) => (
+              <tr key={log.FormIDUnique}>
+                <th scope='row'>{log.FormIDUnique}</th>
+                <td>{log["FORM DATA ERROR"]}</td>
+                <td>{log["DATABASE ERROR"]}</td>
+                <td>{log["POI ERROR"]}</td>
+                <td>{log["PYTHON LOGIC ERROR"]}</td>
+                <td>{log.Total_Count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </>
+    </div>
   )
 }

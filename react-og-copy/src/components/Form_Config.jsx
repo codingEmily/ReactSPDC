@@ -1,13 +1,11 @@
-import { getFormHeader, getFormConfig } from "../data/exportData"
+import { getFormConfig } from "../data/exportData"
 import { useState, useEffect } from "react"
 
 export default function Form_Config({ selectedFormIdUnique }) {
   const [formConfig, setFormConfig] = useState(null)
-  const [formHeader, setFormHeader] = useState(null)
 
   useEffect(() => {
     setFormConfig(getFormConfig(selectedFormIdUnique))
-    setFormHeader(getFormHeader(selectedFormIdUnique))
   }, [selectedFormIdUnique])
 
   // console.log("selected form-Form_Data from Form_Data.jsx", formConfig)
@@ -18,19 +16,19 @@ export default function Form_Config({ selectedFormIdUnique }) {
           {" "}
           <div>
             <span className='process-step__metric-label'> FormIdUnique</span>
-            {formHeader?.FormIdUnique}
+            {formConfig?.FormIDUnique}
           </div>
           <div>
             <span className='process-step__metric-label'> Form ID </span>
-            {formHeader?.FormId}
+            {formConfig?.FormID}
           </div>
           <div>
             <span className='process-step__metric-label'> Shipyard </span>
-            {formHeader?.Shipyard}
+            {formConfig?.Shipyard}
           </div>
           <div>
             <span className='process-step__metric-label'> Allocation_Method </span>
-            {formConfig?.AllocationMethod}
+            {formConfig?.Allocation_Method}
           </div>
           <div>
             <span className='process-step__metric-label'> Status </span>
@@ -38,7 +36,7 @@ export default function Form_Config({ selectedFormIdUnique }) {
           </div>
           <div>
             <span className='process-step__metric-label'> Form_Status </span>
-            {formConfig?.FormStatus}
+            {formConfig?.Form_Status}
           </div>
         </section>
       </div>
