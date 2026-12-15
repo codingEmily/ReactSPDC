@@ -9,7 +9,7 @@ export default function Decision_Config({ selectedFormIdUnique }) {
     <div className='dec-config-box'>
       {decisionConfigs.length === 0 && <p>No decision configuration available for this form.</p>}
       {decisionConfigs.map((decisionConfig) => (
-        <div key={decisionConfig["Process Step ID"]}>
+        <div className='dec-config-entry' key={decisionConfig["Process Step ID"]}>
           <section className='process-step__details'>
             <div>
               <span className='dec-config-metric-label'>Process Step</span>

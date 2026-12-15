@@ -411,15 +411,21 @@ body {
 .dec-config-iteration {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-top: 20px;
-  /* margin-bottom: 20px; */
+  align-items: stretch;
+  height: auto;
+  margin: 0;
 }
 .dec-config-details {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin-top: 5px;
+}
+
+.dec-config-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* Responsive layout refinements */
