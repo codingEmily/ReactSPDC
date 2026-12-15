@@ -286,7 +286,7 @@ body {
   width: 100%;
   width: max-content;
 }
-.fa-title {
+.fa-title.title {
   display: flex;
   flex-direction: row;
   justify-content: start;
@@ -294,8 +294,8 @@ body {
   font-size: 12px;
   grid-column: 1 / -1;
   width: 100%;
-  background-color: transparent;
-  color: var(--color-accent);
+  background-color: var(--color-alignment-border);
+  color: var(--color-primary-text);
 }
 
 .fa-box > div:not(.title) {
@@ -535,10 +535,6 @@ main {
   max-height: fit-content;
 }
 
-/* .times-sections + .times-sections {
-  border-left: 1px solid var(--color-border);
-} */
-
 .times-sections .title {
   grid-column: 1 / -1;
   justify-content: flex-start;
@@ -551,6 +547,7 @@ main {
   letter-spacing: 0.035em;
   text-align: left;
   text-transform: uppercase;
+  color: var(--color-section-header);
 }
 
 .times-details-boxes {
