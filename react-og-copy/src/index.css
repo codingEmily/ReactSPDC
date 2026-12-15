@@ -197,24 +197,38 @@ body {
 }
 
 .times-box {
-  display: flex;
-  flex-direction: row;
-  border: 1px solid var(--color-primary);
-  border-collapse: collapse;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 8px;
+  padding: 8px;
+  overflow: visible;
+  max-height: fit-content;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-primary) 30%, white);
 }
+
 .times-sections {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  max-height: fit-content;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
 }
 
 .fa-box {
-  display: flex;
-  flex-direction: column;
-  color: --color-accent;
-  width: 200px;
-  min-height: 200px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  min-width: 0;
+  min-height: 0;
   padding: var(--spacing-md);
-  gap: var(--spacing-md);
+  gap: 8px;
   background: var(--color-accent-background);
   border: var(--border-width) var(--border-style) var(--color-alignment-border);
 }
@@ -271,8 +285,25 @@ body {
   width: max-content;
 }
 .fa-title {
+  grid-column: 1 / -1;
+  width: 100%;
   background-color: var(--color-accent);
   color: white;
+}
+
+.fa-box > div:not(.title) {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  background: var(--color-surface-secondary);
+  border: var(--border-width) var(--border-style) var(--color-border);
+  border-radius: 4px;
+  text-align: left;
 }
 
 .dec-config-iteration {
@@ -489,27 +520,50 @@ main {
 
 .times-box {
   min-width: 0;
-  border-color: var(--color-border);
-  border-radius: 4px;
+  max-height: fit-content;
 }
 
 .times-sections {
-  flex: 1;
   min-width: 0;
+  max-height: fit-content;
 }
 
-.times-sections + .times-sections {
+/* .times-sections + .times-sections {
   border-left: 1px solid var(--color-border);
+} */
+
+.times-sections .title {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  padding: 6px 10px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-secondary);
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.035em;
+  text-align: left;
+  text-transform: uppercase;
 }
 
 .times-details-boxes {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  padding: 8px;
-  border-top: 1px solid var(--color-border);
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  background: var(--color-surface-secondary);
   font-size: 12px;
+  max-height: fit-content;
+  text-align: left;
+}
+
+.times-details-boxes > span:last-child {
+  font-variant-numeric: tabular-nums;
 }
 
 .title {
@@ -674,13 +728,21 @@ main {
   }
 
   .times-box {
-    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: fit-content;
+    overflow: visible;
   }
 
   .times-sections {
-    min-width: 105px;
+    min-width: 0;
+    max-width: 100%;
+    max-height: fit-content;
   }
 
+  .times-details-boxes {
+    padding: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
