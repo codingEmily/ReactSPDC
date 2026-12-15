@@ -41,3 +41,11 @@ export function getFormLog(uniqueFormID) {
 export function getErrorPivot() {
   return data.Error_Pivot
 }
+
+export function getDecisionConfig(uniqueFormID) {
+  const decisionConfigData = data.Decision_Config.filter(
+    (form) => form.FormIDUnique === uniqueFormID && form["Shape Type"] === "Decision",
+  )
+
+  return decisionConfigData
+}
