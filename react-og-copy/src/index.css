@@ -205,6 +205,8 @@ body {
   overflow: visible;
   max-height: fit-content;
   border: 0;
+  border: var(--border-width) var(--border-style) var(--color-primary);
+
   border-radius: 4px;
   background: color-mix(in srgb, var(--color-primary) 30%, white);
 }
@@ -285,10 +287,15 @@ body {
   width: max-content;
 }
 .fa-title {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  font-weight: 600;
+  font-size: 12px;
   grid-column: 1 / -1;
   width: 100%;
-  background-color: var(--color-accent);
-  color: white;
+  background-color: transparent;
+  color: var(--color-accent);
 }
 
 .fa-box > div:not(.title) {
@@ -301,7 +308,7 @@ body {
   padding: 10px;
   overflow-wrap: anywhere;
   background: var(--color-surface-secondary);
-  border: var(--border-width) var(--border-style) var(--color-border);
+  background-color: color-mix(in srgb, var(--color-primary-text) 25%, transparent);
   border-radius: 4px;
   text-align: left;
 }

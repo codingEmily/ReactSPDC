@@ -153,7 +153,7 @@ function FA_Box({ process }) {
   return (
     <>
       <section className='fa-box'>
-        <div className='title fa-title'>Form Alignment</div>
+        <div className=' fa-title'>FORM ALIGNMENT</div>
         <div>
           <span className='process-step__metric-label'>Location</span>
           <span>{process?.["Location_ID"] || "N/A"}</span>
