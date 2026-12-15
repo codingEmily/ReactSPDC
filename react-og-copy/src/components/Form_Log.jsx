@@ -1,13 +1,8 @@
 import { getFormLog } from "../data/exportData"
-import { useState, useEffect } from "react"
 
 export default function Form_Log({ selectedFormIdUnique }) {
-  const [formLog, setFormLog] = useState([])
+  const formLog = getFormLog(selectedFormIdUnique) || []
 
-  useEffect(() => {
-    setFormLog(getFormLog(selectedFormIdUnique))
-  }, [selectedFormIdUnique])
-  console.log("Form Log: ", formLog)
   return (
     <>
       {formLog?.map((log, index) => (
@@ -20,13 +15,11 @@ export default function Form_Log({ selectedFormIdUnique }) {
 //
 function Each_Log({ log, count }) {
   return (
-    <>
-      {" "}
-      <div className='form-log-box'>
-        <span className='title'>
-          {"Log  "}
-          {count}
-        </span>
+    <div className='form-log-box'>
+      <span className='process-step__number' aria-label={`Log ${count}`}>
+        {count}
+      </span>
+      <div className='form-log-content'>
         <section className='process-step__details'>
           <div>
             {" "}
@@ -50,6 +43,6 @@ function Each_Log({ log, count }) {
           </div>
         </section>
       </div>
-    </>
+    </div>
   )
 }
