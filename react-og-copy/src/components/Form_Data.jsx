@@ -54,30 +54,38 @@ export default function Form_Data({ selectedFormIdUnique }) {
             {formData?.["AG Match"] || "N/A"}
           </div>
         </section>
-        <Form_Data_Group
-          title='Timing'
-          fields={[
-            ["Start", formData?.Start],
-            ["End", formData?.Finish],
-            ["Duration (hr)", formData?.Duration],
-          ]}
-        />
-        <Form_Data_Group
-          title='Work Steps'
-          fields={[
-            ["WS1", formData?.POI_WS1],
-            ["WS2", formData?.POI_WS2],
-            ["WS3", formData?.POI_WS3],
-          ]}
-        />
-        <Form_Data_Group
-          title='Delays'
-          fields={[
-            ["Delay 1", formData?.DelayCode1],
-            ["Delay 2", formData?.DelayCode2],
-            ["Delay 3", formData?.DelayCode3],
-          ]}
-        />
+        <details className='form-data-dropdown'>
+          <summary className='form-data-dropdown__summary'>
+            <span className='form-data-dropdown__title'>Timing, Work Steps &amp; Delays</span>
+            <span className='form-data-dropdown__toggle-label'></span>
+          </summary>
+          <div className='form-data-dropdown__sections'>
+            <Form_Data_Group
+              title='TIMING'
+              fields={[
+                ["Start", formData?.Start],
+                ["End", formData?.Finish],
+                ["Duration (hr)", formData?.Duration],
+              ]}
+            />
+            <Form_Data_Group
+              title='WORK STEPS'
+              fields={[
+                ["WS1", formData?.POI_WS1],
+                ["WS2", formData?.POI_WS2],
+                ["WS3", formData?.POI_WS3],
+              ]}
+            />
+            <Form_Data_Group
+              title='DELAYS'
+              fields={[
+                ["Delay 1", formData?.DelayCode1],
+                ["Delay 2", formData?.DelayCode2],
+                ["Delay 3", formData?.DelayCode3],
+              ]}
+            />
+          </div>
+        </details>
       </div>
     </>
   )
@@ -85,19 +93,16 @@ export default function Form_Data({ selectedFormIdUnique }) {
 
 function Form_Data_Group({ title, fields }) {
   return (
-    <details className='form-data-group'>
-      <summary className='form-data-group__summary'>
-        <span className='form-data-group__title'>{title}</span>
-        <span className='form-data-group__toggle-label'></span>
-      </summary>
-      <section className='form-data-group__details'>
+    <section className='form-data-group'>
+      <h2 className='form-data-group__title'>{title}</h2>
+      <div className='form-data-group__fields'>
         {fields.map(([label, value]) => (
           <div key={label}>
             <span className='process-step__metric-label'>{label}</span>
             {value || "N/A"}
           </div>
         ))}
-      </section>
-    </details>
+      </div>
+    </section>
   )
 }
