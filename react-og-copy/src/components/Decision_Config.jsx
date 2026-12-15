@@ -7,9 +7,7 @@ export default function Decision_Config({ selectedFormIdUnique }) {
 
   return (
     <div className='dec-config-box'>
-      {decisionConfigs.length === 0 && (
-        <p>No decision configuration available for this form.</p>
-      )}
+      {decisionConfigs.length === 0 && <p>No decision configuration available for this form.</p>}
       {decisionConfigs.map((decisionConfig) => (
         <div key={decisionConfig["Process Step ID"]}>
           <section className='process-step__details'>
@@ -41,18 +39,14 @@ export default function Decision_Config({ selectedFormIdUnique }) {
           <section className='process-step__details'>
             {iterations.map((iteration) => (
               <div className='dec-config-iteration' key={iteration}>
-                <div className='title'>Iteration {iteration}</div>
+                <div className='title'>ITERATION {iteration}</div>
                 <div className='dec-config-details'>
                   <span className='dec-config-metric-label'>Dec. Select</span>
-                  <span>
-                    {displayValue(decisionConfig[`Dec. Select itr. ${iteration}`])}
-                  </span>
+                  <span>{displayValue(decisionConfig[`Dec. Select itr. ${iteration}`])}</span>
                 </div>
                 <div className='dec-config-details'>
                   <span className='dec-config-metric-label'>IE Entered</span>
-                  <span>
-                    {displayValue(decisionConfig[`IE Entered itr. ${iteration}`])}
-                  </span>
+                  <span>{displayValue(decisionConfig[`IE Entered itr. ${iteration}`])}</span>
                 </div>
                 {[1, 2, 3].map((prediction) => {
                   const key =

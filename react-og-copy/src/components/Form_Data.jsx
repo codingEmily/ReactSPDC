@@ -1,14 +1,8 @@
 import { getFormData, getFormConfig } from "../data/exportData"
-import { useState, useEffect } from "react"
 
 export default function Form_Data({ selectedFormIdUnique }) {
-  const [formData, setFormData] = useState(null)
-  const [formConfig, setFormConfig] = useState(null)
-
-  useEffect(() => {
-    setFormData(getFormData(selectedFormIdUnique))
-    setFormConfig(getFormConfig(selectedFormIdUnique))
-  }, [selectedFormIdUnique])
+  const formData = getFormData(selectedFormIdUnique)
+  const formConfig = getFormConfig(selectedFormIdUnique)
 
   // console.log("selected form-Form_Data from Form_Data.jsx", formData)
   return (
@@ -23,28 +17,7 @@ export default function Form_Data({ selectedFormIdUnique }) {
           <div>
             <span className='process-step__metric-label'> POI</span>
             {formConfig?.POI_ID || "Not Found"}
-          </div>
-        </section>
-        {/*  */}
-        <section className='process-step__details'>
-          {" "}
-          <div>
-            <span className='process-step__metric-label'> Start</span>
-            {formData?.Start || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> End </span>
-            {formData?.Finish || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> {"Duration (hr)"} </span>
-            {formData?.Duration || "N/A"}
-          </div>
-        </section>
-
-        {/*  */}
-        <section className='process-step__details'>
-          {" "}
+          </div>{" "}
           <div>
             <span className='process-step__metric-label'> Resources</span>
             {formData?.Resources || "N/A"}
@@ -57,32 +30,7 @@ export default function Form_Data({ selectedFormIdUnique }) {
             <span className='process-step__metric-label'> AssetGroup </span>
             {formData?.AssetGroup || "N/A"}
           </div>
-          <div>
-            <span className='process-step__metric-label'> WS1</span>
-            {formData?.POI_WS1 || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> WS2 </span>
-            {formData?.POI_WS2 || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> WS3 </span>
-            {formData?.POI_WS3 || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> Delay 1</span>
-            {formData?.DelayCode1 || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> Delay 2</span>
-            {formData?.DelayCode2 || "N/A"}
-          </div>
-          <div>
-            <span className='process-step__metric-label'> Delay 3 </span>
-            {formData?.DelayCode3 || "N/A"}
-          </div>
-        </section>
-
+        </section>{" "}
         <section className='process-step__details'>
           {" "}
           <div>
@@ -106,7 +54,50 @@ export default function Form_Data({ selectedFormIdUnique }) {
             {formData?.["AG Match"] || "N/A"}
           </div>
         </section>
+        <Form_Data_Group
+          title='Timing'
+          fields={[
+            ["Start", formData?.Start],
+            ["End", formData?.Finish],
+            ["Duration (hr)", formData?.Duration],
+          ]}
+        />
+        <Form_Data_Group
+          title='Work Steps'
+          fields={[
+            ["WS1", formData?.POI_WS1],
+            ["WS2", formData?.POI_WS2],
+            ["WS3", formData?.POI_WS3],
+          ]}
+        />
+        <Form_Data_Group
+          title='Delays'
+          fields={[
+            ["Delay 1", formData?.DelayCode1],
+            ["Delay 2", formData?.DelayCode2],
+            ["Delay 3", formData?.DelayCode3],
+          ]}
+        />
       </div>
     </>
+  )
+}
+
+function Form_Data_Group({ title, fields }) {
+  return (
+    <details className='form-data-group'>
+      <summary className='form-data-group__summary'>
+        <span className='form-data-group__title'>{title}</span>
+        <span className='form-data-group__toggle-label'></span>
+      </summary>
+      <section className='form-data-group__details'>
+        {fields.map(([label, value]) => (
+          <div key={label}>
+            <span className='process-step__metric-label'>{label}</span>
+            {value || "N/A"}
+          </div>
+        ))}
+      </section>
+    </details>
   )
 }
